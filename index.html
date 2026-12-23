@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thiệp mời của Phương Anh</title>
+<meta name="claude:search" content="Thiệp mời online tương tác dự lễ tốt nghiệp của Phương Anh. Người xem bấm nút đỏ để mở bì thư nhựa mờ, lần lượt xem thiệp ảnh, thẻ mời, lá thư gửi 12D2 và hai con tem. Mỗi lần bấm có trái tim bay lên, một con bướm hồng bay quanh, nền hoa đỏ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Thân mời bạn tham dự lễ tốt nghiệp. Bấm để mở thiệp.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2a1a10">
+<meta property="og:title" content="Thiệp mời của Phương Anh">
+<meta property="og:description" content="Thân mời bạn tham dự lễ tốt nghiệp. Bấm để mở thiệp.">
+<link rel="icon" href="assets/con-dau.webp">
+<style>
+@font-face{font-family:BVP;src:url(assets/be-vietnam-pro-vietnamese-400-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap}
+@font-face{font-family:BVP;src:url(assets/be-vietnam-pro-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#2a1a10}
+body{font:16px/1.6 BVP,system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+#nen{position:fixed;inset:0;background:url(assets/nen.webp) center/cover}
+/* Sân khấu giữ đúng khổ 1289×2292 của Figma, JS thu phóng cho vừa màn hình */
+#san-khau{position:fixed;left:0;top:0;width:1289px;height:2292px;transform-origin:0 0;visibility:hidden}
+.lop{position:absolute;left:0;top:0;transform-origin:0 0;display:none;user-select:none;-webkit-user-select:none}
+.dang-chay .lop{will-change:transform}
+.lop>img,.sau-nhua{position:absolute;left:0;top:0;width:100%;height:100%}
+img{display:block;-webkit-user-drag:none}
+.the{cursor:zoom-in}
+.hop{overflow:hidden}
+.hop>.sau-nhua{left:261.5px;top:1938.6px;width:766px;height:697px;overflow:hidden;pointer-events:none;-webkit-mask:url(assets/bi-truoc-mask.webp) 0 0/100% 100% no-repeat;mask:url(assets/bi-truoc-mask.webp) 0 0/100% 100% no-repeat}
+.sau-nhua>div{position:absolute;left:-261.5px;top:-1938.6px;width:1289px;height:2637px}
+#buom{position:absolute;left:0;top:0;width:312px;height:312px;margin:-156px 0 0 -156px;pointer-events:none;will-change:transform}
+#buom img{width:100%;height:100%;transform-origin:39% 75%}
+#nut{position:absolute;left:417.8px;top:1964px;width:517px;height:179px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:49% 47%;user-select:none;-webkit-user-select:none}
+#nut img{width:100%;height:100%;pointer-events:none}
+#nut:focus-visible{outline:8px solid #fff;outline-offset:6px;border-radius:99px}
+#nut.nhan{animation:nhan .32s ease-out}
+@keyframes nhan{0%{transform:scale(1)}35%{transform:scale(.9)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+/* Con trỏ mời bấm: lướt vào, gõ hai nhịp, lướt ra, lặp mãi */
+#moi{position:absolute;left:822px;top:2086px;width:118px;height:159px;pointer-events:none;transform-origin:8% 12%;animation:moi 2s ease-in-out infinite}
+#nut-nen{animation:goi 2s ease-in-out infinite;transform-origin:49% 47%}
+.vong{position:absolute;left:822px;top:2086px;width:0;height:0;pointer-events:none}
+.vong::before{content:"";position:absolute;width:150px;height:150px;margin:-70px;border:9px solid #fff;border-radius:50%;opacity:0;animation:vong 2s ease-out infinite}
+.ngung #moi,.ngung .vong{opacity:0;transition:opacity .15s}
+.ngung #nut-nen{animation-play-state:paused}
+@keyframes moi{0%,100%{transform:translate(95px,80px)}28%{transform:translate(0,0)}36%{transform:translate(-6px,-4px) scale(.8)}44%{transform:translate(4px,6px)}54%{transform:translate(-6px,-4px) scale(.8)}62%{transform:translate(0,0)}74%{transform:translate(4px,6px)}}
+@keyframes goi{0%,28%,44%,62%,100%{transform:scale(1)}36%,54%{transform:scale(.955)}}
+@keyframes vong{0%,33%{opacity:0;transform:scale(.2)}37%{opacity:.95;transform:scale(.35)}52%{opacity:0;transform:scale(1.25)}53%{opacity:0;transform:scale(.2)}56%{opacity:.95;transform:scale(.35)}74%{opacity:0;transform:scale(1.35)}100%{opacity:0}}
+#tim{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.phu{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;min-height:44px;padding:0 18px;border:1px solid #ffffff80;border-radius:99px;background:#3d0505d9;color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.phu:focus-visible,dialog button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+dialog{width:min(94vw,640px);max-width:none;max-height:92dvh;margin:auto;padding:0;border:0;border-radius:6px;background:none;color:#fff;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#120604d9}
+dialog img{width:100%;height:auto}
+#chu{background:#3d0505;padding:28px 24px 32px;font-size:17px;line-height:1.75}
+#chu h2{margin:0 84px 16px 0;font-weight:400;font-size:26px;line-height:1.3;color:#f0b9bd}
+#chu p{margin:0 0 16px}
+dialog button{position:sticky;top:8px;z-index:1;display:block;margin:0 8px -44px auto;height:44px;padding:0 18px;border:1px solid #ffffff80;border-radius:99px;background:#3d0505e6;color:#fff;font:inherit;font-size:15px;cursor:pointer}
+#cho{position:fixed;inset:0;display:grid;place-items:center;font-size:17px;text-shadow:0 1px 6px #000}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){#moi,#nut-nen,.vong::before,#nut.nhan{animation:none}}
+</style>
+</head>
+<body>
+<h1 class="an">Thiệp mời dự lễ tốt nghiệp của Phương Anh</h1>
+<div id="nen"></div>
+<div id="cho">Đang chuẩn bị thiệp…</div>
+<main id="san-khau">
+  <div id="cac-lop"></div>
+  <div id="buom"><img src="assets/buom.webp" alt=""></div>
+  <button id="nut" type="button" aria-label="Phương Anh IU, bấm để mở thiệp"><img id="nut-nen" src="assets/nut.webp" alt=""></button>
+  <div class="vong"></div>
+  <img id="moi" src="assets/con-tro.webp" alt="">
+</main>
+<canvas id="tim" aria-hidden="true"></canvas>
+<button id="xem" class="phu" type="button" hidden>Xem lớn</button>
+<button id="lai" class="phu" type="button" hidden>Mở lại từ đầu</button>
+<p id="bao" class="an" aria-live="polite"></p>
+<dialog id="khung" aria-label="Xem thiệp cỡ lớn">
+  <button type="button" id="dong">Đóng</button>
+  <img id="anh-lon" alt="">
+  <div id="chu" hidden>
+    <h2>Thân gửi 12.D2 yêu dấu</h2>
+    <p>Vậy là chúng mình sắp đi đến những trang cuối cùng của thời học sinh. Ba năm tưởng chừng thật dài, vậy mà ngoảnh lại đã trở thành những ngày tháng đáng nhớ nhất của thanh xuân.</p>
+    <p>Cảm ơn các cậu vì đã cùng tớ trải qua những ngày tháng vô tư, những tiếng cười, những lần giận hờn và cả những kỷ niệm nhỏ bé mà sau này có lẽ sẽ chẳng thể tìm lại được.</p>
+    <p>Hôm nay, chúng mình cùng nhau lưu giữ những khoảnh khắc đẹp nhất của tuổi mười tám. Mong rằng mai này, dù mỗi người đi trên một con đường khác nhau, chúng mình vẫn sẽ mỉm cười khi nhớ về những ngày tháng ấy.</p>
+    <p>Chúc các cậu có một tương lai thật rực rỡ, trở thành người mà mình luôn mong muốn.</p>
+    <p>Thân chào!</p>
+  </div>
+</dialog>
+<script src="timeline.js"></script>
+<script src="thiep.js"></script>
+</body>
+</html>
