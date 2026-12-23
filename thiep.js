@@ -174,7 +174,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) nhac.
 // ---------- điều khiển ----------
 let t = CANH[0].doan[0], chay = false, moKhoa = 0, hen;
 const nutPhu = () => { $('xem').hidden = chay || !CANH[canh].the || canh === 0; $('lai').hidden = chay || canh !== CANH.length - 1; };
-const xong = () => { chay = false; $('cac-lop').classList.remove('dang-chay'); moKhoa = performance.now() + NGHI; nutPhu(); $('bao').textContent = CANH[canh].bao || ''; };
+const veNut = () => {
+  const cuoi = canh === CANH.length - 1 && !chay, n = $('nut');
+  if (cuoi && !$('san-khau').classList.contains('cuoi')) { n.classList.remove('nhan'); void n.offsetWidth; n.classList.add('nhan'); }
+  $('san-khau').classList.toggle('cuoi', cuoi); n.setAttribute('aria-label', cuoi ? 'Hẹn gặp nhé!' : 'Click tiếp ik bạn iu');
+};
+const xong = () => { chay = false; veNut(); $('cac-lop').classList.remove('dang-chay'); moKhoa = performance.now() + NGHI; nutPhu(); $('bao').textContent = CANH[canh].bao || ''; };
 const sangCanh = () => {
   canh++; [t] = CANH[canh].doan; chay = true; $('cac-lop').classList.add('dang-chay'); nutPhu(); bayLen();
   if (itDong) { t = CANH[canh].doan[1]; ve(t); xong(); }
@@ -187,7 +192,7 @@ $('nut').addEventListener('click', () => {
   if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
   if (!chay && canh < CANH.length - 1 && performance.now() >= moKhoa) sangCanh();
 });
-$('lai').addEventListener('click', () => { canh = 0; t = CANH[0].doan[0]; ve(t); Object.assign(b, { x: 685, y: 1188, dx: 685, dy: 1188, vx: 0, vy: 0, dau: true, h: 1, hx: 1, r: 16, s: 1 }); moKhoa = 0; nutPhu(); $('nut').focus({ preventScroll: true }); });
+$('lai').addEventListener('click', () => { canh = 0; t = CANH[0].doan[0]; ve(t); veNut(); Object.assign(b, { x: 685, y: 1188, dx: 685, dy: 1188, vx: 0, vy: 0, dau: true, h: 1, hx: 1, r: 16, s: 1 }); moKhoa = 0; nutPhu(); $('nut').focus({ preventScroll: true }); });
 const moLon = n => { const thu = n === 'thu'; $('anh-lon').src = `assets/${n}.webp`; $('anh-lon').alt = ALT[n]; $('chu').hidden = !thu; $('anh-lon').hidden = thu; $('khung').showModal(); $('khung').scrollTop = 0; };
 $('xem').addEventListener('click', () => moLon(CANH[canh].the));
 $('cac-lop').addEventListener('click', e => { const c = e.target.closest('.the'); if (c && !chay && canh > 0) moLon(c.dataset.the); });

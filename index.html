@@ -38,7 +38,13 @@ img{display:block;-webkit-user-drag:none}
 #buom{position:absolute;left:0;top:0;width:312px;height:312px;margin:-156px 0 0 -156px;pointer-events:none;will-change:transform}
 #buom img{width:100%;height:100%;transform-origin:39% 75%}
 #nut{position:absolute;left:358.5px;top:1964px;width:588px;height:179px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:49% 47%;user-select:none;-webkit-user-select:none}
+#nut-nen{display:block;width:100%;height:100%}
 #nut img{width:100%;height:100%;pointer-events:none}
+/* Cảnh cuối: nút "Hẹn gặp nhé!" ngắn hơn, canh giữa */
+#nut img+img,.cuoi #nut img:first-child{display:none}
+.cuoi #nut img+img{display:block}
+.cuoi #nut{left:427px;width:451px}
+.cuoi #moi,.cuoi .vong{left:784px}
 #nut,#nut:focus,#nut:focus-visible{outline:none}
 #nut:focus-visible img{filter:brightness(1.1)}
 #nut.nhan{animation:nhan .32s ease-out}
@@ -78,7 +84,7 @@ dialog button{position:sticky;top:8px;z-index:1;display:block;margin:0 8px -44px
 <main id="san-khau">
   <div id="cac-lop"></div>
   <div id="buom"><img src="assets/buom.webp" alt=""></div>
-  <button id="nut" type="button" aria-label="Click tiếp ik bạn iu"><img id="nut-nen" src="assets/nut-click-tiep.webp" alt=""></button>
+  <button id="nut" type="button" aria-label="Click tiếp ik bạn iu"><span id="nut-nen"><img src="assets/nut-click-tiep.webp" alt=""><img src="assets/nut-hen-gap.webp" alt=""></span></button>
   <div class="vong"></div>
   <img id="moi" src="assets/con-tro.webp" alt="">
 </main>
@@ -101,6 +107,6 @@ dialog button{position:sticky;top:8px;z-index:1;display:block;margin:0 8px -44px
   </div>
 </dialog>
 <script src="timeline.js"></script>
-<script src="thiep.js?v=4"></script>
+<script src="thiep.js?v=5"></script>
 </body>
 </html>
