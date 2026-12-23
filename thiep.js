@@ -162,6 +162,15 @@ const veBuom = (dt, t) => {
   $('buom').firstElementChild.style.transform = `rotate(45deg) scaleY(${canhBuom}) rotate(-45deg)`;
 };
 
+// ---------- nhạc ----------
+// Trình duyệt chỉ cho phát tiếng sau một lần chạm, nên nhạc bắt đầu ở lần bấm nút đầu tiên.
+const nhac = $('nhac');
+let muonNghe = true, daPhat = false;
+const veTieng = () => { $('tieng').classList.toggle('tat', !muonNghe); $('tieng').setAttribute('aria-label', muonNghe ? 'Tắt nhạc' : 'Bật nhạc'); };
+const phat = () => nhac.play().then(() => { daPhat = true; $('tieng').hidden = false; }).catch(() => {});
+$('tieng').addEventListener('click', () => { muonNghe = !muonNghe; veTieng(); muonNghe ? phat() : nhac.pause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) nhac.pause(); else if (daPhat && muonNghe) phat(); });
+
 // ---------- điều khiển ----------
 let t = CANH[0].doan[0], chay = false, moKhoa = 0, hen;
 const nutPhu = () => { $('xem').hidden = chay || !CANH[canh].the || canh === 0; $('lai').hidden = chay || canh !== CANH.length - 1; };
@@ -172,6 +181,7 @@ const sangCanh = () => {
 };
 $('nut').addEventListener('click', () => {
   thaTim();
+  if (muonNghe && nhac.paused) phat();
   const n = $('nut'); n.classList.remove('nhan'); void n.offsetWidth; n.classList.add('nhan');
   $('san-khau').classList.add('ngung'); clearTimeout(hen); hen = setTimeout(() => $('san-khau').classList.remove('ngung'), 1100);
   if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}

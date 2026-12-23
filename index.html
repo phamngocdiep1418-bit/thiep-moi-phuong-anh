@@ -56,6 +56,8 @@ img{display:block;-webkit-user-drag:none}
 #tim{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .phu{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;min-height:44px;padding:0 18px;border:1px solid #ffffff80;border-radius:99px;background:#3d0505d9;color:#fff;font:inherit;font-size:15px;cursor:pointer}
 .phu:focus-visible,dialog button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#tieng{left:12px;right:auto;width:44px;padding:0;display:grid;place-items:center}
+#tieng .gach{display:none}#tieng.tat .gach{display:block}
 [hidden]{display:none!important}
 dialog{width:min(94vw,640px);max-width:none;max-height:92dvh;margin:auto;padding:0;border:0;border-radius:6px;background:none;color:#fff;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#120604d9}
@@ -81,6 +83,8 @@ dialog button{position:sticky;top:8px;z-index:1;display:block;margin:0 8px -44px
   <img id="moi" src="assets/con-tro.webp" alt="">
 </main>
 <canvas id="tim" aria-hidden="true"></canvas>
+<audio id="nhac" src="assets/nhac.mp3" preload="auto" loop></audio>
+<button id="tieng" class="phu" type="button" aria-label="Tắt nhạc" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="gach" d="M3 3l18 18"/></svg></button>
 <button id="xem" class="phu" type="button" hidden>Xem lớn</button>
 <button id="lai" class="phu" type="button" hidden>Mở lại từ đầu</button>
 <p id="bao" class="an" aria-live="polite"></p>
@@ -97,6 +101,6 @@ dialog button{position:sticky;top:8px;z-index:1;display:block;margin:0 8px -44px
   </div>
 </dialog>
 <script src="timeline.js"></script>
-<script src="thiep.js?v=3"></script>
+<script src="thiep.js?v=4"></script>
 </body>
 </html>
