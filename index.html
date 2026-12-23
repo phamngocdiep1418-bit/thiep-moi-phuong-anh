@@ -30,15 +30,15 @@ img{display:block;-webkit-user-drag:none}
 .sau-nhua>div{position:absolute;left:-261.5px;top:-1938.6px;width:1289px;height:2637px}
 #buom{position:absolute;left:0;top:0;width:312px;height:312px;margin:-156px 0 0 -156px;pointer-events:none;will-change:transform}
 #buom img{width:100%;height:100%;transform-origin:39% 75%}
-#nut{position:absolute;left:417.8px;top:1964px;width:517px;height:179px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:49% 47%;user-select:none;-webkit-user-select:none}
+#nut{position:absolute;left:358.5px;top:1964px;width:588px;height:179px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform-origin:49% 47%;user-select:none;-webkit-user-select:none}
 #nut img{width:100%;height:100%;pointer-events:none}
 #nut:focus-visible{outline:8px solid #fff;outline-offset:6px;border-radius:99px}
 #nut.nhan{animation:nhan .32s ease-out}
 @keyframes nhan{0%{transform:scale(1)}35%{transform:scale(.9)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
 /* Con trỏ mời bấm: lướt vào, gõ hai nhịp, lướt ra, lặp mãi */
-#moi{position:absolute;left:822px;top:2086px;width:118px;height:159px;pointer-events:none;transform-origin:8% 12%;animation:moi 2s ease-in-out infinite}
+#moi{position:absolute;left:850px;top:2086px;width:118px;height:159px;pointer-events:none;transform-origin:8% 12%;animation:moi 2s ease-in-out infinite}
 #nut-nen{animation:goi 2s ease-in-out infinite;transform-origin:49% 47%}
-.vong{position:absolute;left:822px;top:2086px;width:0;height:0;pointer-events:none}
+.vong{position:absolute;left:850px;top:2086px;width:0;height:0;pointer-events:none}
 .vong::before{content:"";position:absolute;width:150px;height:150px;margin:-70px;border:9px solid #fff;border-radius:50%;opacity:0;animation:vong 2s ease-out infinite}
 .ngung #moi,.ngung .vong{opacity:0;transition:opacity .15s}
 .ngung #nut-nen{animation-play-state:paused}
@@ -68,7 +68,7 @@ dialog button{position:sticky;top:8px;z-index:1;display:block;margin:0 8px -44px
 <main id="san-khau">
   <div id="cac-lop"></div>
   <div id="buom"><img src="assets/buom.webp" alt=""></div>
-  <button id="nut" type="button" aria-label="Phương Anh IU, bấm để mở thiệp"><img id="nut-nen" src="assets/nut.webp" alt=""></button>
+  <button id="nut" type="button" aria-label="Click tiếp ik bạn iu"><img id="nut-nen" src="assets/nut-click-tiep.webp" alt=""></button>
   <div class="vong"></div>
   <img id="moi" src="assets/con-tro.webp" alt="">
 </main>
@@ -89,6 +89,6 @@ dialog button{position:sticky;top:8px;z-index:1;display:block;margin:0 8px -44px
   </div>
 </dialog>
 <script src="timeline.js"></script>
-<script src="thiep.js"></script>
+<script src="thiep.js?v=3"></script>
 </body>
 </html>

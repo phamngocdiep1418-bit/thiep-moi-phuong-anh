@@ -102,7 +102,7 @@ const TIM = MAU.map(m => {
 });
 let tims = [];
 const thaTim = () => {
-  const n = itDong ? 3 : 11, s = Math.max(tl, .28), x = ox + 672 * tl, y = oy + 1985 * tl;
+  const n = itDong ? 3 : 11, s = Math.max(tl, .28), x = ox + 647 * tl, y = oy + 1985 * tl;
   for (let i = 0; i < n; i++) tims.push({
     x: x + (Math.random() - .5) * 330 * tl, y, t: -i * .045, d: 2 + Math.random() * 1.4, c: TIM[Math.random() * TIM.length | 0],
     r: (62 + Math.random() * 78) * s, cao: (y + 60) * (.55 + Math.random() * .5), lech: (Math.random() - .5) * 620 * tl,
